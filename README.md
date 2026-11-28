@@ -1,8 +1,42 @@
 # Gizlet ROM Library
 
-An empty game-library template for Gizlet Emulation Center. Place your game
-files in `games/` and point Emulation Center's **Games** setting at that
-directory. The current Emulation Center opens the emulator's file browser there.
+An empty game-library template for Gizlet Emulation Center.
+
+## Quick start
+
+Use Python 3.9 or newer. If you already have a checkout, run the commands
+from its root directory.
+
+```sh
+git clone https://github.com/gizlet/roms.git
+cd roms
+```
+
+### Import a TF card
+
+Replace `/Volumes/EASYROMS` with the path to your mounted game partition.
+Preview what the importer will copy.
+
+```sh
+python3 scripts/import-tf.py /Volumes/EASYROMS --dry-run
+```
+
+Import the files and generate the game lists.
+
+```sh
+python3 scripts/import-tf.py /Volumes/EASYROMS
+```
+
+### Add games by hand
+
+Copy your ROMs into the matching `games/<platform>/` folders, then generate
+or refresh the game lists.
+
+```sh
+python3 scripts/build-gamelist.py
+```
+
+In Emulation Center, set **Games** to the `games/` directory.
 
 ## Directory layout
 
@@ -21,20 +55,14 @@ Game directories can contain subfolders. Use one game per ZIP. Keep PSP
 `EBOOT.PBP` files in their game folders so the folder name can serve as the title.
 Keep emulator saves in the emulator's save directory.
 
-## Generate game lists
-
-Run with Python 3.9 or newer.
-
-```sh
-python3 scripts/build-gamelist.py
-python3 scripts/build-gamelist.py --platform psp
-```
+## Game lists and covers
 
 Each platform gets a `gamelist.xml` built from the game files on disk. The
 script matches the extensions in the table, ignores hidden files and
 artwork directories, and drops entries for files that are missing. When an
 existing list contains an entry for a game, the script keeps its title and
 local cover. Otherwise it uses the filename and looks for a matching cover.
+To rebuild just one platform, run `python3 scripts/build-gamelist.py --platform psp`.
 
 For `games/gba/Homebrew/Sample.gba`, put its cover in
 `games/gba/media/covers/Homebrew/Sample.gba.png`. JPEG and WebP are also
@@ -50,16 +78,10 @@ supported. The generated list uses paths relative to the platform directory.
 </gameList>
 ```
 
-## Import a TF card
+## TF card import details
 
-Pass the mounted ArkOS `EASYROMS` game partition. The importer also accepts a
-mount containing a `roms/` directory. Replace `/Volumes/EASYROMS` with your
-card's mount path.
-
-```sh
-python3 scripts/import-tf.py /Volumes/EASYROMS --dry-run
-python3 scripts/import-tf.py /Volumes/EASYROMS
-```
+The importer accepts the mounted ArkOS `EASYROMS` game partition or a mount
+containing a `roms/` directory.
 
 The importer copies games for the platforms above, preserves subfolders, and
 uses the card's `gamelist.xml` to carry over titles and matching local covers.
