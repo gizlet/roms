@@ -93,3 +93,7 @@ importer. Add BIOS and saves manually if needed.
 
 Git tracks the template, scripts, and `.gitkeep` placeholders. Games, BIOS,
 artwork, saves, and generated lists are ignored.
+
+## License
+
+The [MIT License](LICENSE) covers the directory template, documentation and scripts. ROMs, BIOS files and artwork you add retain their own licensing terms.
